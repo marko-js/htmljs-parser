@@ -344,7 +344,11 @@ export const ATTRIBUTE: StateDefinition<AttrMeta> = {
 
         // A value of only comments, or a string glued to the next name
         // (`"a"id="b"`), is passed on whole: an error here would end the parse.
-        if (!this.isConcise && detectAmbiguousCloseAngleBracket(this, child)) {
+        if (
+          !this.isConcise &&
+          (detectAmbiguousCloseAngleBracket(this, child) ||
+            detectCutGreaterThanOrEqual(this, child))
+        ) {
           return;
         }
 
@@ -520,6 +524,71 @@ function detectAmbiguousCloseAngleBracket(parser: Parser, child: Meta) {
   }
 
   return false;
+}
+
+/**
+ * An unenclosed value directly followed by ">" ends at it, so `count>=8`
+ * parses as `<button disabled=count>` with "=8 ..." as body content. That
+ * body content is rarely intended, so when the value ends right at the ">",
+ * an "=" follows it and an operand follows the "=" on the same line, this
+ * reports an error. A value that cannot be compared (a parenthesized
+ * expression, or one ending in a "}" such as a function) and a lone "=" in
+ * the body (`<b title=x>=</b>`) keep the tag-end behavior.
+ */
+function detectCutGreaterThanOrEqual(parser: Parser, child: Meta) {
+  const { data } = parser;
+  const pos = parser.pos;
+  if (
+    data.charCodeAt(pos) !== CODE.CLOSE_ANGLE_BRACKET ||
+    data.charCodeAt(pos + 1) !== CODE.EQUAL
+  ) {
+    return false;
+  }
+
+  const lastCode = data.charCodeAt(child.end - 1);
+  if (
+    lastCode === CODE.CLOSE_CURLY_BRACE ||
+    (lastCode === CODE.CLOSE_PAREN &&
+      data.charCodeAt(child.start) === CODE.OPEN_PAREN)
+  ) {
+    return false;
+  }
+
+  let operandStart = pos + 2;
+  while (isIndentCode(data.charCodeAt(operandStart))) operandStart++;
+  const operandCode = data.charCodeAt(operandStart);
+  if (!isWordCode(operandCode) && operandCode !== CODE.OPEN_PAREN) {
+    return false;
+  }
+
+  let operandEnd = operandStart;
+  while (
+    operandEnd < parser.maxPos &&
+    !isWhitespaceCode(data.charCodeAt(operandEnd)) &&
+    data.charCodeAt(operandEnd) !== CODE.OPEN_ANGLE_BRACKET &&
+    data.charCodeAt(operandEnd) !== CODE.CLOSE_ANGLE_BRACKET
+  ) {
+    operandEnd++;
+  }
+
+  const comparison =
+    data.slice(child.start, child.end) +
+    " >= " +
+    data.slice(operandStart, operandEnd);
+  parser.emitError(
+    { start: child.start, end: operandEnd },
+    ErrorCode.AMBIGUOUS_ATTRIBUTE_VALUE,
+    'Ambiguous ">=" in attribute. A ">" directly after an attribute value ends the tag, so "' +
+      data.slice(pos + 1, operandEnd) +
+      '" became body content. If "' +
+      comparison +
+      '" was intended, put whitespace before the operator, eg "' +
+      comparison +
+      '", or wrap it in parentheses, eg "=(' +
+      comparison +
+      ')".',
+  );
+  return true;
 }
 
 function isOperandEndCode(code: number) {
