@@ -1,0 +1,6 @@
+1╭─ <a=x>= y </a>
+ │  │││╰─ error(AMBIGUOUS_ATTRIBUTE_VALUE:Ambiguous ">=" in attribute. A ">" directly after an attribute value ends the tag, so "= y" became body content. If "x >= y" was intended, put whitespace before the operator, eg "x >= y", or wrap it in parentheses, eg "=(x >= y)".) "x>= y"
+ │  ││╰─ attrName
+ │  │╰─ tagName
+ ╰─ ╰─ openTagStart
+2╰─ 
