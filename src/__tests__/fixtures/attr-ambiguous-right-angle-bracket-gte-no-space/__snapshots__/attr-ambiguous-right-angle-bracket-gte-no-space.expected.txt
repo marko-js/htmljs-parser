@@ -1,5 +1,5 @@
 1╭─ <button disabled=count>=8 onClick() { count++ }>More</button>
- │  ││      │        ╰─ error(AMBIGUOUS_ATTRIBUTE_VALUE:Ambiguous ">=" in attribute. A ">" directly after an attribute value ends the tag, so "=8" became body content. If "count >= 8" was intended, put whitespace before the operator, eg "count >= 8", or wrap it in parentheses, eg "=(count >= 8)".) "count>=8"
+ │  ││      │        ╰─ error(AMBIGUOUS_ATTRIBUTE_VALUE:Ambiguous ">=" in attribute. A ">" directly after an attribute value ends the tag. If "count >= 8" was intended, put a space before the ">" or wrap it in parentheses, eg "=(count >= 8)".) "count>=8"
  │  ││      ╰─ attrName "disabled"
  │  │╰─ tagName "button"
  ╰─ ╰─ openTagStart

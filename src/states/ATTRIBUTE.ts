@@ -526,15 +526,6 @@ function detectAmbiguousCloseAngleBracket(parser: Parser, child: Meta) {
   return false;
 }
 
-/**
- * An unenclosed value directly followed by ">" ends at it, so `count>=8`
- * parses as `<button disabled=count>` with "=8 ..." as body content. That
- * body content is rarely intended, so when the value ends right at the ">",
- * an "=" follows it and an operand follows the "=" on the same line, this
- * reports an error. A value that cannot be compared (a parenthesized
- * expression, or one ending in a "}" such as a function) and a lone "=" in
- * the body (`<b title=x>=</b>`) keep the tag-end behavior.
- */
 function detectCutGreaterThanOrEqual(parser: Parser, child: Meta) {
   const { data } = parser;
   const pos = parser.pos;
@@ -578,13 +569,9 @@ function detectCutGreaterThanOrEqual(parser: Parser, child: Meta) {
   parser.emitError(
     { start: child.start, end: operandEnd },
     ErrorCode.AMBIGUOUS_ATTRIBUTE_VALUE,
-    'Ambiguous ">=" in attribute. A ">" directly after an attribute value ends the tag, so "' +
-      data.slice(pos + 1, operandEnd) +
-      '" became body content. If "' +
+    'Ambiguous ">=" in attribute. A ">" directly after an attribute value ends the tag. If "' +
       comparison +
-      '" was intended, put whitespace before the operator, eg "' +
-      comparison +
-      '", or wrap it in parentheses, eg "=(' +
+      '" was intended, put a space before the ">" or wrap it in parentheses, eg "=(' +
       comparison +
       ')".',
   );
