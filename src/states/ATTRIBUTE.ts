@@ -527,20 +527,13 @@ function detectAmbiguousCloseAngleBracket(parser: Parser, child: Meta) {
 }
 
 function detectCutGreaterThanOrEqual(parser: Parser, child: Meta) {
-  const { data } = parser;
-  const pos = parser.pos;
+  const { data, pos, maxPos } = parser;
   if (
     data.charCodeAt(pos) !== CODE.CLOSE_ANGLE_BRACKET ||
-    data.charCodeAt(pos + 1) !== CODE.EQUAL
-  ) {
-    return false;
-  }
-
-  const lastCode = data.charCodeAt(child.end - 1);
-  if (
-    lastCode === CODE.CLOSE_CURLY_BRACE ||
-    (lastCode === CODE.CLOSE_PAREN &&
-      data.charCodeAt(child.start) === CODE.OPEN_PAREN)
+    data.charCodeAt(pos + 1) !== CODE.EQUAL ||
+    !isOperandEndCode(data.charCodeAt(child.end - 1)) ||
+    (data.charCodeAt(child.start) === CODE.OPEN_PAREN &&
+      data.charCodeAt(child.end - 1) === CODE.CLOSE_PAREN)
   ) {
     return false;
   }
@@ -554,7 +547,7 @@ function detectCutGreaterThanOrEqual(parser: Parser, child: Meta) {
 
   let operandEnd = operandStart;
   while (
-    operandEnd < parser.maxPos &&
+    operandEnd < maxPos &&
     !isWhitespaceCode(data.charCodeAt(operandEnd)) &&
     data.charCodeAt(operandEnd) !== CODE.OPEN_ANGLE_BRACKET &&
     data.charCodeAt(operandEnd) !== CODE.CLOSE_ANGLE_BRACKET

@@ -63,4 +63,15 @@
  │   │ │╰─ closeTagEnd(p)
  │   │ ╰─ closeTagName
  ╰─  ╰─ closeTagStart "</"
-8╰─ 
+8╭─ <span class="op">=x</span>
+ │  ││    │    ││   ││ │ │   ╰─ closeTagEnd(span)
+ │  ││    │    ││   ││ │ ╰─ closeTagName "span"
+ │  ││    │    ││   ││ ╰─ closeTagStart "</"
+ │  ││    │    ││   │╰─ text "=x"
+ │  ││    │    ││   ╰─ openTagEnd
+ │  ││    │    │╰─ attrValue.value "\"op\""
+ │  ││    │    ╰─ attrValue "=\"op\""
+ │  ││    ╰─ attrName "class"
+ │  │╰─ tagName "span"
+ ╰─ ╰─ openTagStart
+9╰─ 
