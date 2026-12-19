@@ -297,7 +297,13 @@ export const EXPRESSION: StateDefinition<ExpressionMeta> = {
           this.pos++;
           break;
         case CODE.OPEN_CURLY_BRACE:
-          if (expression.inType && !expression.forceType) {
+          // Inside a group of a type (`Map<K, { a: K }>`), a `{` after a comma
+          // is an object type rather than the end of the type.
+          if (
+            expression.inType &&
+            !expression.forceType &&
+            !expression.groupStack.length
+          ) {
             const prevPos = lookBehindWhile(
               isWhitespaceCode,
               data,
