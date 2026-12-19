@@ -1,0 +1,11 @@
+<let/m: Map<PropertyKey, {
+  id: string;
+  n: number;
+}>=x/>
+<let/a: Foo<A, [B, { a: 1 }]>=x/>
+<let/b: Foo<A, { a: 1 }[]>=x/>
+<let/c: Foo<A, (a: X, b: { c: 1 }) => void>=x/>
+<let/d: Foo<A, B<C, { d: 1 }>>=x/>
+<let/e: Foo<A,{ e: 1 }>=x/>
+let/f: Map<string, { a: number }> = x
+<div/>

@@ -1,0 +1,71 @@
+1╭─ <let/m: Map<PropertyKey, {
+ │  ││  │╰─ tagVar.value "m: Map<PropertyKey, {\n  id: string;\n  n: number;\n}>"
+ │  ││  ╰─ tagVar "/m: Map<PropertyKey, {\n  id: string;\n  n: number;\n}>"
+ │  │╰─ tagName "let"
+ ╰─ ╰─ openTagStart
+2├─   id: string;
+3├─   n: number;
+4╭─ }>=x/>
+ │    ││╰─ openTagEnd:selfClosed "/>"
+ │    │╰─ attrValue.value
+ │    ├─ attrValue "=x"
+ ╰─   ╰─ attrName
+5╭─ <let/a: Foo<A, [B, { a: 1 }]>=x/>
+ │  ││  ││                       ││╰─ openTagEnd:selfClosed "/>"
+ │  ││  ││                       │╰─ attrValue.value
+ │  ││  ││                       ├─ attrValue "=x"
+ │  ││  ││                       ╰─ attrName
+ │  ││  │╰─ tagVar.value "a: Foo<A, [B, { a: 1 }]>"
+ │  ││  ╰─ tagVar "/a: Foo<A, [B, { a: 1 }]>"
+ │  │╰─ tagName "let"
+ ╰─ ╰─ openTagStart
+6╭─ <let/b: Foo<A, { a: 1 }[]>=x/>
+ │  ││  ││                    ││╰─ openTagEnd:selfClosed "/>"
+ │  ││  ││                    │╰─ attrValue.value
+ │  ││  ││                    ├─ attrValue "=x"
+ │  ││  ││                    ╰─ attrName
+ │  ││  │╰─ tagVar.value "b: Foo<A, { a: 1 }[]>"
+ │  ││  ╰─ tagVar "/b: Foo<A, { a: 1 }[]>"
+ │  │╰─ tagName "let"
+ ╰─ ╰─ openTagStart
+7╭─ <let/c: Foo<A, (a: X, b: { c: 1 }) => void>=x/>
+ │  ││  ││                                     ││╰─ openTagEnd:selfClosed "/>"
+ │  ││  ││                                     │╰─ attrValue.value
+ │  ││  ││                                     ├─ attrValue "=x"
+ │  ││  ││                                     ╰─ attrName
+ │  ││  │╰─ tagVar.value "c: Foo<A, (a: X, b: { c: 1 }) => void>"
+ │  ││  ╰─ tagVar "/c: Foo<A, (a: X, b: { c: 1 }) => void>"
+ │  │╰─ tagName "let"
+ ╰─ ╰─ openTagStart
+8╭─ <let/d: Foo<A, B<C, { d: 1 }>>=x/>
+ │  ││  ││                        ││╰─ openTagEnd:selfClosed "/>"
+ │  ││  ││                        │╰─ attrValue.value
+ │  ││  ││                        ├─ attrValue "=x"
+ │  ││  ││                        ╰─ attrName
+ │  ││  │╰─ tagVar.value "d: Foo<A, B<C, { d: 1 }>>"
+ │  ││  ╰─ tagVar "/d: Foo<A, B<C, { d: 1 }>>"
+ │  │╰─ tagName "let"
+ ╰─ ╰─ openTagStart
+9╭─ <let/e: Foo<A,{ e: 1 }>=x/>
+ │  ││  ││                 ││╰─ openTagEnd:selfClosed "/>"
+ │  ││  ││                 │╰─ attrValue.value
+ │  ││  ││                 ├─ attrValue "=x"
+ │  ││  ││                 ╰─ attrName
+ │  ││  │╰─ tagVar.value "e: Foo<A,{ e: 1 }>"
+ │  ││  ╰─ tagVar "/e: Foo<A,{ e: 1 }>"
+ │  │╰─ tagName "let"
+ ╰─ ╰─ openTagStart
+10╭─ let/f: Map<string, { a: number }> = x
+  │  │  ││                             │ ╰─ attrValue.value
+  │  │  ││                             ├─ attrValue "= x"
+  │  │  ││                             ╰─ attrName
+  │  │  │╰─ tagVar.value "f: Map<string, { a: number }>"
+  │  │  ╰─ tagVar "/f: Map<string, { a: number }>"
+  ╰─ ╰─ tagName "let"
+11╭─ <div/>
+  │  ││  ╰─ openTagEnd:selfClosed "/>"
+  │  │╰─ tagName "div"
+  │  ├─ closeTagEnd(let)
+  │  ├─ openTagEnd
+  ╰─ ╰─ openTagStart
+12╰─ 
