@@ -1,0 +1,13 @@
+1╭─ <span class="dolorum atque aspernatur"
+ │  ││    │    │╰─ attrValue.value "\"dolorum atque aspernatur\""
+ │  ││    │    ╰─ attrValue "=\"dolorum atque aspernatur\""
+ │  ││    ╰─ attrName "class"
+ │  │╰─ tagName "span"
+ ╰─ ╰─ openTagStart
+2╭─   >Est molestiae sunt facilis qui rem.</span
+ │    ││                                  │ ╰─ closeTagName "span"
+ │    ││                                  ╰─ closeTagStart "</"
+ │    │╰─ text "Est molestiae sunt facilis qui rem."
+ ╰─   ╰─ openTagEnd
+3╭─ >
+ ╰─ ╰─ closeTagEnd(span) "\n>"

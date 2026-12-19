@@ -1,4 +1,9 @@
-import { Parser, type Range, type StateDefinition } from "../internal.ts";
+import {
+  isWhitespaceCode,
+  Parser,
+  type Range,
+  type StateDefinition,
+} from "../internal.ts";
 import * as ErrorCode from "../util/error-code.ts";
 
 // We enter STATE.CLOSE_TAG after we see "</"
@@ -80,7 +85,19 @@ export function checkForClosingTag(parser: Parser) {
 function ensureExpectedCloseTag(parser: Parser, closeTag: Range) {
   const activeTag = parser.activeTag;
   const closeTagNameStart = closeTag.start + 2; // strip </
-  const closeTagNameEnd = closeTag.end - 1; // strip >
+  let closeTagNameEnd = closeTag.end - 1; // strip >
+  const originalCloseTagNameEnd = closeTagNameEnd;
+
+  // HTML allows whitespace between the closing tag name and `>`.
+  while (
+    closeTagNameEnd > closeTagNameStart &&
+    isWhitespaceCode(parser.data.charCodeAt(closeTagNameEnd - 1))
+  ) {
+    closeTagNameEnd--;
+  }
+  if (closeTagNameEnd === closeTagNameStart) {
+    closeTagNameEnd = originalCloseTagNameEnd;
+  }
 
   if (!activeTag) {
     parser.emitError(
