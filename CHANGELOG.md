@@ -1,5 +1,11 @@
 # htmljs-parser
 
+## 5.23.0
+
+### Minor Changes
+
+- [#275](https://github.com/marko-js/htmljs-parser/pull/275) [`8b9688a`](https://github.com/marko-js/htmljs-parser/commit/8b9688acc3fbceebcff54c561b1ac7e66291fb8d) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Fix a tag variable's type ending at an object type after a comma in its type arguments, tuple or function type parameters (`<let/m: Map<string, { a: number }>=…>`), which failed with "EOF reached while parsing tag variable".
+
 ## 5.22.2
 
 ### Patch Changes
