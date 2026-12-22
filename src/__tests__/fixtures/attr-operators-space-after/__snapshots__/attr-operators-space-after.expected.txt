@@ -513,18 +513,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-66╭─ <a=x>= y </a>
-  │  ││││││   │ │╰─ closeTagEnd(a)
-  │  ││││││   │ ╰─ closeTagName
-  │  ││││││   ╰─ closeTagStart "</"
-  │  │││││╰─ text "= y "
-  │  ││││╰─ openTagEnd
-  │  │││╰─ attrValue.value
-  │  ││├─ attrValue "=x"
-  │  ││╰─ attrName
-  │  │╰─ tagName
-  ╰─ ╰─ openTagStart
-67╭─ <a=x&= y a/>
+66╭─ <a=x&= y a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x&= y"
@@ -532,7 +521,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-68╭─ <a=x&&= y a/>
+67╭─ <a=x&&= y a/>
   │  ││││      │╰─ openTagEnd:selfClosed "/>"
   │  ││││      ╰─ attrName
   │  │││╰─ attrValue.value "x&&= y"
@@ -540,7 +529,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-69╭─ <a=x|= y a/>
+68╭─ <a=x|= y a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x|= y"
@@ -548,7 +537,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-70╭─ <a=x||= y a/>
+69╭─ <a=x||= y a/>
   │  ││││      │╰─ openTagEnd:selfClosed "/>"
   │  ││││      ╰─ attrName
   │  │││╰─ attrValue.value "x||= y"
@@ -556,7 +545,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-71╭─ <a=x^= y a/>
+70╭─ <a=x^= y a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x^= y"
@@ -564,7 +553,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-72╭─ <a=x~= y a/>
+71╭─ <a=x~= y a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x~= y"
@@ -572,7 +561,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-73╭─ <a=x>>= y </a>
+72╭─ <a=x>>= y </a>
   │  ││││││    │ │╰─ closeTagEnd(a)
   │  ││││││    │ ╰─ closeTagName
   │  ││││││    ╰─ closeTagStart "</"
@@ -583,7 +572,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-74╭─ <a=x>>>= y </a>
+73╭─ <a=x>>>= y </a>
   │  ││││││     │ │╰─ closeTagEnd(a)
   │  ││││││     │ ╰─ closeTagName
   │  ││││││     ╰─ closeTagStart "</"
@@ -594,7 +583,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-75╭─ <a=x-= y a/>
+74╭─ <a=x-= y a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x-= y"
@@ -602,7 +591,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-76╭─ <a=x/= y a/>
+75╭─ <a=x/= y a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x/= y"
@@ -610,7 +599,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-77╭─ <a=x*= y a/>
+76╭─ <a=x*= y a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x*= y"
@@ -618,7 +607,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-78╭─ <a=x**= y a/>
+77╭─ <a=x**= y a/>
   │  ││││      │╰─ openTagEnd:selfClosed "/>"
   │  ││││      ╰─ attrName
   │  │││╰─ attrValue.value "x**= y"
@@ -626,7 +615,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-79╭─ <a=x%= y a/>
+78╭─ <a=x%= y a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x%= y"
@@ -634,7 +623,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-80╭─ <a=x+= y a/>
+79╭─ <a=x+= y a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x+= y"
@@ -642,7 +631,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-81╭─ <a=x++ + y a/>
+80╭─ <a=x++ + y a/>
   │  ││││       │╰─ openTagEnd:selfClosed "/>"
   │  ││││       ╰─ attrName
   │  │││╰─ attrValue.value "x++ + y"
@@ -650,7 +639,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-82╭─ <a=x+ ++ y a/>
+81╭─ <a=x+ ++ y a/>
   │  ││││       │╰─ openTagEnd:selfClosed "/>"
   │  ││││       ╰─ attrName
   │  │││╰─ attrValue.value "x+ ++ y"
@@ -658,7 +647,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-83╭─ <a=x> y </a>
+82╭─ <a=x> y </a>
   │  ││││││  │ │╰─ closeTagEnd(a)
   │  ││││││  │ ╰─ closeTagName
   │  ││││││  ╰─ closeTagStart "</"
@@ -669,7 +658,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-84╭─ <a=x>> y </a>
+83╭─ <a=x>> y </a>
   │  ││││││   │ │╰─ closeTagEnd(a)
   │  ││││││   │ ╰─ closeTagName
   │  ││││││   ╰─ closeTagStart "</"
@@ -680,7 +669,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-85╭─ <a=x>>> y </a>
+84╭─ <a=x>>> y </a>
   │  ││││││    │ │╰─ closeTagEnd(a)
   │  ││││││    │ ╰─ closeTagName
   │  ││││││    ╰─ closeTagStart "</"
@@ -691,7 +680,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-86╭─ <a=x(y ) a/>
+85╭─ <a=x(y ) a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x(y )"
@@ -699,7 +688,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-87╭─ <a=z {y } a/>
+86╭─ <a=z {y } a/>
   │  ││││      │╰─ openTagEnd:selfClosed "/>"
   │  ││││      ╰─ attrName
   │  │││╰─ attrValue.value "z {y }"
@@ -707,7 +696,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-88╭─ <a=x=> y a/>
+87╭─ <a=x=> y a/>
   │  ││││     │╰─ openTagEnd:selfClosed "/>"
   │  ││││     ╰─ attrName
   │  │││╰─ attrValue.value "x=> y"
@@ -715,7 +704,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-89╭─ <a=x=> (y ) a/>
+88╭─ <a=x=> (y ) a/>
   │  ││││        │╰─ openTagEnd:selfClosed "/>"
   │  ││││        ╰─ attrName
   │  │││╰─ attrValue.value "x=> (y )"
@@ -723,7 +712,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-90╭─ <a=x=> {y } a/>
+89╭─ <a=x=> {y } a/>
   │  ││││        │╰─ openTagEnd:selfClosed "/>"
   │  ││││        ╰─ attrName
   │  │││╰─ attrValue.value "x=> {y }"
@@ -731,7 +720,7 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-91╭─ <a=(x ) {y } a/>
+90╭─ <a=(x ) {y } a/>
   │  ││││         │╰─ openTagEnd:selfClosed "/>"
   │  ││││         ╰─ attrName
   │  │││╰─ attrValue.value "(x ) {y }"
@@ -739,4 +728,4 @@
   │  ││╰─ attrName
   │  │╰─ tagName
   ╰─ ╰─ openTagStart
-92╰─ 
+91╰─ 

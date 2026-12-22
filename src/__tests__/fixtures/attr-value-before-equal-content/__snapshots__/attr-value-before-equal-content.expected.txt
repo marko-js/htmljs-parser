@@ -1,0 +1,77 @@
+1╭─ <span title=x>=</span>
+ │  ││    │    │││││ │   ╰─ closeTagEnd(span)
+ │  ││    │    │││││ ╰─ closeTagName "span"
+ │  ││    │    ││││╰─ closeTagStart "</"
+ │  ││    │    │││╰─ text
+ │  ││    │    ││╰─ openTagEnd
+ │  ││    │    │╰─ attrValue.value
+ │  ││    │    ╰─ attrValue "=x"
+ │  ││    ╰─ attrName "title"
+ │  │╰─ tagName "span"
+ ╰─ ╰─ openTagStart
+2╭─ <button onClick=() => { n = 0 }>=0</button>
+ │  ││      │      ││              ││ │ │     ╰─ closeTagEnd(button)
+ │  ││      │      ││              ││ │ ╰─ closeTagName "button"
+ │  ││      │      ││              ││ ╰─ closeTagStart "</"
+ │  ││      │      ││              │╰─ text "=0"
+ │  ││      │      ││              ╰─ openTagEnd
+ │  ││      │      │╰─ attrValue.value "() => { n = 0 }"
+ │  ││      │      ╰─ attrValue "=() => { n = 0 }"
+ │  ││      ╰─ attrName "onClick"
+ │  │╰─ tagName "button"
+ ╰─ ╰─ openTagStart
+3╭─ <b title=(a)>=8</b>
+ │  ││ │    ││  ││ │ │╰─ closeTagEnd(b)
+ │  ││ │    ││  ││ │ ╰─ closeTagName
+ │  ││ │    ││  ││ ╰─ closeTagStart "</"
+ │  ││ │    ││  │╰─ text "=8"
+ │  ││ │    ││  ╰─ openTagEnd
+ │  ││ │    │╰─ attrValue.value "(a)"
+ │  ││ │    ╰─ attrValue "=(a)"
+ │  ││ ╰─ attrName "title"
+ │  │╰─ tagName
+ ╰─ ╰─ openTagStart
+4╭─ <if=count >= 8>Hi</if>
+ │  ││ ││         ││ │ │ ╰─ closeTagEnd(if)
+ │  ││ ││         ││ │ ╰─ closeTagName "if"
+ │  ││ ││         ││ ╰─ closeTagStart "</"
+ │  ││ ││         │╰─ text "Hi"
+ │  ││ ││         ╰─ openTagEnd
+ │  ││ │╰─ attrValue.value "count >= 8"
+ │  ││ ├─ attrValue "=count >= 8"
+ │  ││ ╰─ attrName
+ │  │╰─ tagName "if"
+ ╰─ ╰─ openTagStart
+5╭─ <i data-x>=y</i>
+ │  ││ │     ││ │ │╰─ closeTagEnd(i)
+ │  ││ │     ││ │ ╰─ closeTagName
+ │  ││ │     ││ ╰─ closeTagStart "</"
+ │  ││ │     │╰─ text "=y"
+ │  ││ │     ╰─ openTagEnd
+ │  ││ ╰─ attrName "data-x"
+ │  │╰─ tagName
+ ╰─ ╰─ openTagStart
+6╭─ <p title=x>=
+ │  ││ │    │││╰─ text "=\ny"
+ │  ││ │    ││╰─ openTagEnd
+ │  ││ │    │╰─ attrValue.value
+ │  ││ │    ╰─ attrValue "=x"
+ │  ││ ╰─ attrName "title"
+ │  │╰─ tagName
+ ╰─ ╰─ openTagStart
+7╭─ y</p>
+ │   │ │╰─ closeTagEnd(p)
+ │   │ ╰─ closeTagName
+ ╰─  ╰─ closeTagStart "</"
+8╭─ <span class="op">=x</span>
+ │  ││    │    ││   ││ │ │   ╰─ closeTagEnd(span)
+ │  ││    │    ││   ││ │ ╰─ closeTagName "span"
+ │  ││    │    ││   ││ ╰─ closeTagStart "</"
+ │  ││    │    ││   │╰─ text "=x"
+ │  ││    │    ││   ╰─ openTagEnd
+ │  ││    │    │╰─ attrValue.value "\"op\""
+ │  ││    │    ╰─ attrValue "=\"op\""
+ │  ││    ╰─ attrName "class"
+ │  │╰─ tagName "span"
+ ╰─ ╰─ openTagStart
+9╰─ 
